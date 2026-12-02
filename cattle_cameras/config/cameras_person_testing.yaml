@@ -1,0 +1,33 @@
+# Lab configuration: start and stop recordings based on person detections.
+bag_directory: ~/zed_bags_person_testing
+
+detection:
+  enabled: true
+  weights: yolo11m-seg.pt
+  class_names: [person]
+  conf: 0.5
+  region: [0.0, 0.0, 1.0, 1.0]
+  start_frames: 3
+  stop_after: 10.0
+  max_rate: 5.0
+  imgsz: 640
+  half: true
+  publish_debug_image: true
+
+# Keep a short lead-in before the person is detected.
+pre_roll: 5.0
+
+detection_image_suffix: rgb/color/rect/image
+
+topic_suffixes:
+  - rgb/color/rect/image/compressed
+  - rgb/color/rect/camera_info
+  - depth/depth_registered/compressedDepth
+  - depth/depth_registered/camera_info
+  - status/health
+  - status/heartbeat
+
+cameras:
+  - name: zed_0
+    serial: 48750829
+    model: zedx
